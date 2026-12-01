@@ -73,12 +73,3 @@ SEO supports discoverability but cannot guarantee a particular Google ranking. K
 
 Open `http://127.0.0.1:8000/` for English, `http://127.0.0.1:8000/ne/` for Nepali, and `http://127.0.0.1:8000/admin/` for staff administration.
 
-## Before public launch
-
-- Review or replace every starter placeholder with approved cooperative information. Add only verified rates, eligibility rules, organizational figures, staff details, documents, and member testimonials.
-- Set a secure production secret in `DJANGO_SECRET_KEY`.
-- Set `DJANGO_DEBUG=false`, `DJANGO_ALLOWED_HOSTS` to the real domain(s), and `SITE_URL=https://your-real-domain.example` so canonical and sitemap URLs point to the live site.
-- Run `python manage.py collectstatic --noinput` when deploying.
-- Serve the application behind HTTPS using a production WSGI/ASGI server; do not use `runserver` publicly.
-- Configure media/database backups and limit Django-admin access to authorized staff.
-- Verify or claim the cooperative’s Google Business Profile and submit `https://your-real-domain.example/sitemap.xml` in Google Search Console after the real domain is live.
