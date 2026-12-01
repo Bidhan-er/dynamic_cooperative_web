@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+{% include 'cooperative/includes/page_hero.html' with eyebrow_fallback='About us' heading_fallback='Samriddhi Sahakari' intro_fallback='Learn about our cooperative, purpose, and public information service.' %}
+<section class="section page-shell profile-layout">
+  <article class="prose-card">
+    {% localized site_profile "about_heading" "Samriddhi Saving & Credit Cooperative Society Ltd." as about_heading %}
+    {% localized site_profile "about_content" site_profile.introduction as about_body %}
+    {% localized page_content "body" "" as page_body %}
+    <h2>{{ about_heading }}</h2>
+    {% if about_body %}<div class="rich-copy">{{ about_body|linebreaks }}</div>{% endif %}
+    {% if page_body %}<div class="rich-copy">{{ page_body|linebreaks }}</div>{% endif %}
+    <p class="information-note">{% if site_language == 'ne' %}यो सार्वजनिक सूचना पोर्टल हो। सदस्यता, बचत वा ऋणसम्बन्धी अन्तिम विवरणका लागि सहकारीसँग प्रत्यक्ष सम्पर्क गर्नुहोस्।{% else %}This is a public information portal. Contact the cooperative directly for current membership, savings, and loan information.{% endif %}</p>
+  </article>
+  <aside class="principles-card">
+    <section><p class="section-kicker section-kicker--green">{% if site_language == 'ne' %}लक्ष्य{% else %}Mission{% endif %}</p><p>{% localized site_profile "mission" "Approved mission information can be managed in the staff CMS." %}</p></section>
+    <section><p class="section-kicker section-kicker--green">{% if site_language == 'ne' %}दृष्टि{% else %}Vision{% endif %}</p><p>{% localized site_profile "vision" "Approved vision information can be managed in the staff CMS." %}</p></section>
+    <section><p class="section-kicker section-kicker--green">{% if site_language == 'ne' %}स्थान{% else %}Location{% endif %}</p><p>{% localized site_profile "address" "Harion, Sarlahi, Nepal" %}</p></section>
+  </aside>
+</section>
+{% endblock %}

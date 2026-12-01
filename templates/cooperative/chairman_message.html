@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+{% include 'cooperative/includes/page_hero.html' with eyebrow_fallback="Leadership" heading_fallback="Chairman's message" intro_fallback="A message from the cooperative's leadership." %}
+<section class="section page-shell chairman-layout">
+  <div class="chairman-photo">
+    {% if site_profile.chairman_photo %}<img src="{{ site_profile.chairman_photo.url }}" alt="{% localized site_profile 'chairman_name' 'Chairman' %}">{% else %}<img src="{% static 'images/brand/samriddhi-seal.png' %}" alt="Samriddhi cooperative seal">{% endif %}
+  </div>
+  <article class="prose-card">
+    <p class="section-kicker section-kicker--green">{% if site_language == 'ne' %}अध्यक्षको सन्देश{% else %}Chairman's message{% endif %}</p>
+    <h2>{% localized site_profile "chairman_message_title" "A message to our members and community" %}</h2>
+    {% localized site_profile "chairman_message" "The approved chairman's message can be added from the staff CMS." as chairman_message %}
+    <div class="rich-copy">{{ chairman_message|linebreaks }}</div>
+    {% if site_profile.chairman_name %}<p class="chairman-signature"><strong>{% localized site_profile "chairman_name" %}</strong><span>{% if site_language == 'ne' %}अध्यक्ष{% else %}Chairman{% endif %}</span></p>{% endif %}
+  </article>
+</section>
+{% endblock %}

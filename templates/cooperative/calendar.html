@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+{% include 'cooperative/includes/page_hero.html' with eyebrow_fallback='Important dates' heading_fallback='Cooperative calendar' intro_fallback='View the official calendar published by Samriddhi Sahakari.' %}
+
+<section class="section page-shell calendar-page">
+  {% if current_calendar %}
+    <article class="calendar-document">
+      <div class="calendar-document__heading">
+        <div>
+          <p class="section-kicker">{% if site_language == 'ne' %}हालको क्यालेन्डर{% else %}Current calendar{% endif %}</p>
+          <h2>{% localized current_calendar "title" %}</h2>
+          {% localized current_calendar "summary" as calendar_summary %}
+          {% if calendar_summary %}<p>{{ calendar_summary }}</p>{% endif %}
+        </div>
+        <p class="calendar-document__period"><span>{% if site_language == 'ne' %}अवधि{% else %}Period{% endif %}</span>{% localized current_calendar "period_label" current_calendar.period_label %}</p>
+      </div>
+      <div class="calendar-document__controls" aria-label="Calendar document actions">
+        <a class="button button--green" href="{{ current_calendar.document.url }}" target="_blank" rel="noopener">{% if site_language == 'ne' %}क्यालेन्डर खोल्नुहोस्{% else %}Open calendar{% endif %}</a>
+        <a class="button button--red" href="{{ current_calendar.document.url }}" download>{% if site_language == 'ne' %}PDF डाउनलोड गर्नुहोस्{% else %}Download PDF{% endif %}</a>
+      </div>
+      <div class="calendar-document__viewer">
+        <object data="{{ current_calendar.document.url }}" type="application/pdf" aria-label="{% localized current_calendar 'title' %}">
+          <p>{% if site_language == 'ne' %}तपाईंको ब्राउजरले PDF क्यालेन्डर देखाउन सक्दैन।{% else %}Your browser cannot display this PDF calendar.{% endif %} <a href="{{ current_calendar.document.url }}" target="_blank" rel="noopener">{% if site_language == 'ne' %}क्यालेन्डर खोल्नुहोस्{% else %}Open the calendar{% endif %}</a>.</p>
+        </object>
+      </div>
+    </article>
+  {% else %}
+    <div class="empty-state">
+      <h2>{% if site_language == 'ne' %}क्यालेन्डर चाँडै प्रकाशित हुनेछ{% else %}The calendar will be published soon{% endif %}</h2>
+      <p>{% if site_language == 'ne' %}कृपया आधिकारिक क्यालेन्डरका लागि फेरि जाँच गर्नुहोस्।{% else %}Please check back for the official cooperative calendar.{% endif %}</p>
+    </div>
+  {% endif %}
+
+  {% if calendar_archives %}
+    <div class="calendar-archive">
+      <div class="section-heading">
+        <p class="section-kicker">{% if site_language == 'ne' %}अभिलेख{% else %}Archive{% endif %}</p>
+        <h2>{% if site_language == 'ne' %}अघिल्ला क्यालेन्डरहरू{% else %}Previous calendars{% endif %}</h2>
+      </div>
+      <div class="list-page">
+        {% for calendar in calendar_archives %}
+          <article class="article-row">
+            <time datetime="{{ calendar.published_at|date:'Y-m-d' }}"><strong>{% localized calendar "period_label" calendar.period_label %}</strong><span>{{ calendar.published_at|date:"d M Y" }}</span></time>
+            <div>
+              <h3>{% localized calendar "title" %}</h3>
+              {% localized calendar "summary" as archive_summary %}
+              {% if archive_summary %}<p>{{ archive_summary }}</p>{% endif %}
+            </div>
+            <div class="article-row__actions">
+              <a class="button button--small button--green" href="{{ calendar.document.url }}" target="_blank" rel="noopener">{% if site_language == 'ne' %}खोल्नुहोस्{% else %}Open{% endif %}</a>
+              <a class="button button--small button--red" href="{{ calendar.document.url }}" download>{% if site_language == 'ne' %}डाउनलोड{% else %}Download{% endif %}</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

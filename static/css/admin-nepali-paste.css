@@ -1,0 +1,60 @@
+input[name$="_ne"],
+textarea[name$="_ne"] {
+  font-family: "Nirmala UI", Mangal, "Noto Sans Devanagari", sans-serif;
+}
+
+.preeti-helper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 7px;
+}
+
+.preeti-helper__button {
+  min-height: 28px;
+  padding: 4px 9px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.35;
+  cursor: pointer;
+  background: #0c6b34;
+  border: 1px solid #075325;
+  border-radius: 4px;
+}
+
+.preeti-helper__button:hover,
+.preeti-helper__button:focus-visible {
+  background: #075325;
+  outline: 2px solid #75b789;
+  outline-offset: 2px;
+}
+
+.preeti-helper__translate {
+  min-height: 28px;
+  padding: 4px 9px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.35;
+  cursor: pointer;
+  background: #1b5d87;
+  border: 1px solid #13476a;
+  border-radius: 4px;
+}
+
+.preeti-helper__translate:hover,
+.preeti-helper__translate:focus-visible {
+  background: #13476a;
+  outline: 2px solid #82b9db;
+  outline-offset: 2px;
+}
+
+.preeti-helper__translate:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.preeti-helper__status {
+  color: #35623f;
+  font-size: 12px;
+}

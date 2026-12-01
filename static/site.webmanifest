@@ -1,0 +1,16 @@
+{
+  "name": "Samriddhi Sahakari",
+  "short_name": "Samriddhi",
+  "lang": "ne-NP",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fcfaf4",
+  "theme_color": "#063e34",
+  "icons": [
+    {
+      "src": "/static/images/brand/samriddhi-seal.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

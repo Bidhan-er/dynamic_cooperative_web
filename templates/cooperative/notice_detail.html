@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+<section class="inner-hero"><div class="page-shell"><p class="section-kicker">{% if site_language == 'ne' %}आधिकारिक सूचना{% else %}Official notice{% endif %}</p><h1>{% localized notice "title" %}</h1><p>{{ notice.published_at|date:"d M Y" }}</p></div></section>
+<article class="section page-shell narrow-content prose-card notice-detail">
+  {% localized notice "summary" "" as summary %}{% if summary %}<p class="notice-detail__summary">{{ summary|linebreaksbr }}</p>{% endif %}
+  {% localized notice "body" "" as body %}{% if body %}<div class="rich-copy">{{ body|linebreaks }}</div>{% endif %}
+  {% if notice.attachment %}<a class="button button--green" href="{{ notice.attachment.url }}">{% if site_language == 'ne' %}संलग्न कागजात खोल्नुहोस्{% else %}Open attached document{% endif %}</a>{% endif %}
+  <p><a class="text-link" href="{% site_url 'notice-list' %}">← {% if site_language == 'ne' %}सबै सूचनाहरू{% else %}All notices{% endif %}</a></p>
+</article>
+{% endblock %}

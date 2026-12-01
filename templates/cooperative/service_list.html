@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+{% include 'cooperative/includes/page_hero.html' with eyebrow_fallback='Services' heading_fallback='Our service areas' intro_fallback='Review approved cooperative service information before visiting or contacting us.' %}
+<section class="section page-shell">
+  <div class="service-index-grid">
+    {% for service in services %}
+      <a class="service-index-card" href="{% site_url 'service-detail' service.slug %}">
+        {% if service.image %}<img src="{{ service.image.url }}" alt="{% localized service 'title' %}">{% endif %}
+        <span class="service-index-card__icon" aria-hidden="true">{{ service.icon }}</span>
+        <h2>{% localized service "title" %}</h2>
+        <p>{% localized service "short_description" %}</p>
+        <span class="text-link">{% if site_language == 'ne' %}थप जानकारी{% else %}Learn more{% endif %} →</span>
+      </a>
+    {% empty %}
+      <div class="empty-state"><h2>{% if site_language == 'ne' %}सेवाहरू प्रकाशित भएका छैनन्{% else %}No services published yet{% endif %}</h2><p>{% if site_language == 'ne' %}अधिकृत कर्मचारीले व्यवस्थापनबाट प्रमाणित सेवा जानकारी थप्न सक्छन्।{% else %}Authorized staff can add verified service information from the private admin panel.{% endif %}</p></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

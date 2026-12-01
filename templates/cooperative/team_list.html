@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+{% include 'cooperative/includes/page_hero.html' with eyebrow_fallback='Governance' heading_fallback='Our team' intro_fallback='Board, supervision committee, and staff details published by the cooperative.' %}
+<section class="section page-shell">
+  {% for category in team_categories %}
+    <section class="team-section">
+      <h2>{% localized category "title" %}</h2>
+      <div class="team-grid">
+        {% for member in category.public_members %}
+          {% localized member "role" "" as member_role %}
+          <article class="team-card">
+            {% if member.photo %}
+              <img src="{{ member.photo.url }}" alt="{% localized member 'name' %}">
+            {% else %}
+              <div class="team-card__placeholder" aria-hidden="true">{{ member.name|slice:':1' }}</div>
+            {% endif %}
+            <div>
+              <h3>{% localized member "name" %}</h3>
+              {% if member_role %}<p>{{ member_role }}</p>{% endif %}
+              {% if member.phone %}<a href="tel:{{ member.phone|phone_uri }}">{{ member.phone }}</a>{% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% empty %}
+    <div class="empty-state"><h2>{% if site_language == 'ne' %}टिम जानकारी तयार हुँदैछ{% else %}Team information is being prepared{% endif %}</h2><p>{% if site_language == 'ne' %}अधिकृत नेतृत्व जानकारी व्यवस्थापनबाट प्रकाशित गर्न सकिन्छ।{% else %}Staff can publish authorized leadership information from the admin panel.{% endif %}</p></div>
+  {% endfor %}
+</section>
+{% endblock %}

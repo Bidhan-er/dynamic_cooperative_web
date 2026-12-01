@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+{% include 'cooperative/includes/page_hero.html' with eyebrow_fallback='Resources' heading_fallback='Downloads and forms' intro_fallback='Download approved forms and public documents from Samriddhi Sahakari.' %}
+<section class="section page-shell download-grid">
+  {% for item in downloads %}
+    <article class="download-card"><span class="download-card__icon" aria-hidden="true">⇩</span><h2>{% localized item "title" %}</h2><p>{% localized item "description" %}</p><a class="button button--green" href="{{ item.document.url }}">{% if site_language == 'ne' %}डाउनलोड गर्नुहोस्{% else %}Download now{% endif %}</a></article>
+  {% empty %}
+    <div class="empty-state"><h2>{% if site_language == 'ne' %}डाउनलोड उपलब्ध छैनन्{% else %}No downloads published yet{% endif %}</h2><p>{% if site_language == 'ne' %}प्रमाणित फारम र कागजात व्यवस्थापनबाट थपिनेछन्।{% else %}Only verified forms and documents will be published by staff.{% endif %}</p></div>
+  {% endfor %}
+</section>
+{% endblock %}

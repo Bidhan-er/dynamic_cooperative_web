@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+{% include 'cooperative/includes/page_hero.html' with eyebrow_fallback='Transparency' heading_fallback='Reports' intro_fallback='Published reports and financial documents from the cooperative.' %}
+<section class="section page-shell list-page">
+  {% for report in reports %}
+    <article class="article-row">
+      <time datetime="{{ report.published_at|date:'Y-m-d' }}"><strong>{% localized report "fiscal_year" report.fiscal_year %}</strong><span>{{ report.published_at|date:"d M Y" }}</span></time>
+      <div><h2>{% localized report "title" %}</h2><p>{% if site_language == 'ne' %}प्रकाशित मिति{% else %}Published{% endif %}: {{ report.published_at|date:"d M Y" }}</p></div>
+      <a class="button button--small button--green" href="{{ report.document.url }}">{% if site_language == 'ne' %}प्रतिवेदन डाउनलोड{% else %}Download report{% endif %}</a>
+    </article>
+  {% empty %}
+    <div class="empty-state"><h2>{% if site_language == 'ne' %}प्रतिवेदन प्रकाशित भएका छैनन्{% else %}No reports published yet{% endif %}</h2><p>{% if site_language == 'ne' %}अधिकृत कर्मचारीले निजी व्यवस्थापनबाट प्रतिवेदन थप्न सक्छन्।{% else %}Authorized staff can upload official reports from the private admin panel.{% endif %}</p></div>
+  {% endfor %}
+</section>
+{% endblock %}

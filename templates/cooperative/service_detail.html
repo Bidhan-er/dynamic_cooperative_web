@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+<section class="inner-hero service-detail-hero"{% if service.image %} style="--hero-image: url('{{ service.image.url }}');"{% endif %}>
+  <div class="page-shell"><p class="section-kicker">{% if site_language == 'ne' %}सेवा जानकारी{% else %}Service information{% endif %}</p><h1>{% localized service "title" %}</h1><p>{% localized service "short_description" %}</p></div>
+</section>
+<section class="section page-shell narrow-content">
+  {% localized service "details" "" as details %}
+  {% if details %}<article class="prose-card rich-copy">{{ details|linebreaks }}</article>{% endif %}
+  <div class="service-detail-sections">
+    {% for section in service_sections %}
+      <article><h2>{% localized section "title" %}</h2>{% localized section "body" "" as section_body %}{% if section_body %}<div>{{ section_body|linebreaks }}</div>{% endif %}</article>
+    {% endfor %}
+  </div>
+  <aside class="information-note"><strong>{% if site_language == 'ne' %}अगाडि बढ्नु अघि{% else %}Before you proceed{% endif %}</strong><p>{% if site_language == 'ne' %}हालको ब्याजदर, योग्यता, शुल्क, आवश्यक कागजात र सर्तहरू सहकारीसँग प्रत्यक्ष पुष्टि गर्नुहोस्।{% else %}Confirm current rates, eligibility, fees, documents, and terms directly with the cooperative before making a financial decision.{% endif %}</p></aside>
+  <a class="button button--green" href="{% site_url 'contact' %}">{% if site_language == 'ne' %}सहकारीलाई सोध्नुहोस्{% else %}Ask the cooperative{% endif %}</a>
+</section>
+{% endblock %}

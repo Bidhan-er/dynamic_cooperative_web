@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+{% include 'cooperative/includes/page_hero.html' with eyebrow_fallback='Get in touch' heading_fallback='Contact our support' intro_fallback='Contact Samriddhi Sahakari for verified general service information.' %}
+<section class="section page-shell contact-layout">
+  <aside class="contact-panel">
+    <p class="section-kicker section-kicker--green">{% if site_language == 'ne' %}केन्द्रीय कार्यालय{% else %}Corporate office{% endif %}</p>
+    <h2>{% localized site_profile "organization_name" "Samriddhi Sahakari" %}</h2>
+    <div class="contact-panel__items">
+      <p><span aria-hidden="true">✉</span><a href="mailto:{{ site_profile.email }}">{{ site_profile.email }}</a></p>
+      <p><span aria-hidden="true">☎</span><a href="tel:{{ site_profile.phone|phone_uri }}">{{ site_profile.phone }}</a></p>
+      <p><span aria-hidden="true">⌖</span>{% localized site_profile "address" "Harion, Sarlahi, Nepal" %}</p>
+      {% if site_profile.opening_hours %}<p><span aria-hidden="true">◷</span>{{ site_profile.opening_hours }}</p>{% endif %}
+    </div>
+  </aside>
+  <form class="contact-form" method="post" novalidate>
+    {% csrf_token %}
+    <p class="section-kicker section-kicker--green">{% if site_language == 'ne' %}सन्देश पठाउनुहोस्{% else %}Contact us{% endif %}</p>
+    <h2>{% if site_language == 'ne' %}सामान्य जानकारीका लागि सम्पर्क गर्नुहोस्{% else %}Send a general enquiry{% endif %}</h2>
+    <div class="form-grid"><div class="form-field"><label for="{{ form.name.id_for_label }}">{% if site_language == 'ne' %}नाम{% else %}Name{% endif %} *</label>{{ form.name }}{% if form.name.errors %}<small class="field-error">{{ form.name.errors|striptags }}</small>{% endif %}</div><div class="form-field"><label for="{{ form.phone.id_for_label }}">{% if site_language == 'ne' %}फोन{% else %}Phone{% endif %} *</label>{{ form.phone }}{% if form.phone.errors %}<small class="field-error">{{ form.phone.errors|striptags }}</small>{% endif %}</div></div>
+    <div class="form-field"><label for="{{ form.email.id_for_label }}">{% if site_language == 'ne' %}इमेल{% else %}Email{% endif %}</label>{{ form.email }}{% if form.email.errors %}<small class="field-error">{{ form.email.errors|striptags }}</small>{% endif %}</div>
+    <div class="form-field"><label for="{{ form.purpose.id_for_label }}">{% if site_language == 'ne' %}प्रयोजन{% else %}Purpose{% endif %} *</label>{{ form.purpose }}{% if form.purpose.errors %}<small class="field-error">{{ form.purpose.errors|striptags }}</small>{% endif %}</div>
+    <div class="form-field"><label for="{{ form.message.id_for_label }}">{% if site_language == 'ne' %}सन्देश{% else %}Message{% endif %} *</label>{{ form.message }}{% if form.message.errors %}<small class="field-error">{{ form.message.errors|striptags }}</small>{% endif %}</div>
+    <p class="form-note">{% if site_language == 'ne' %}यहाँ खाता नम्बर, पिन, पासवर्ड, नागरिकता विवरण वा अन्य संवेदनशील कागजात नपठाउनुहोस्।{% else %}Do not send account numbers, PINs, passwords, citizenship details, or other sensitive documents through this form.{% endif %}</p>
+    <button class="button button--green" type="submit">{% if site_language == 'ne' %}सन्देश पठाउनुहोस्{% else %}Send message{% endif %}</button>
+  </form>
+</section>
+<section class="contact-map-section" aria-labelledby="contact-map-heading">
+  <div class="page-shell contact-map-section__grid">
+    <div class="contact-map-section__copy">
+      <p class="section-kicker section-kicker--green">{% if site_language == 'ne' %}स्थान{% else %}Location{% endif %}</p>
+      <h2 id="contact-map-heading">{% if site_language == 'ne' %}हाम्रो कार्यालयमा आउनुहोस्{% else %}Visit our office{% endif %}</h2>
+      <p>{% if site_language == 'ne' %}कार्यालयको स्थान र आउने बाटो हेर्न नक्सा प्रयोग गर्नुहोस्।{% else %}Use the map to find our office location and plan your visit.{% endif %}</p>
+      <p class="contact-map-section__address"><span aria-hidden="true">⌖</span>{% localized site_profile "address" "Harion, Sarlahi, Nepal" %}</p>
+      {% if map_directions_url %}<a class="button button--green" href="{{ map_directions_url }}" target="_blank" rel="noopener">{% if site_language == 'ne' %}दिशा हेर्नुहोस्{% else %}Get directions{% endif %}</a>{% endif %}
+    </div>
+    {% if map_embed_url %}
+      <div class="contact-map">
+        <iframe src="{{ map_embed_url }}" title="{% if site_language == 'ne' %}समृद्धि सहकारी कार्यालयको नक्सा{% else %}Map to Samriddhi Sahakari office{% endif %}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade">
+          {% if map_directions_url %}<a href="{{ map_directions_url }}" target="_blank" rel="noopener">{% if site_language == 'ne' %}नक्सा खोल्नुहोस्{% else %}Open map{% endif %}</a>{% endif %}
+        </iframe>
+      </div>
+    {% else %}
+      <div class="contact-map contact-map--unavailable">
+        <p>{% if site_language == 'ne' %}प्रमाणित नक्सा स्थान चाँडै थपिनेछ।{% else %}A verified office map will be added soon.{% endif %}</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

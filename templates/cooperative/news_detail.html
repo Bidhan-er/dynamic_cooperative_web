@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+<article class="news-article">
+  <header class="inner-hero"><div class="page-shell narrow-content"><p class="section-kicker">{% if site_language == 'ne' %}समाचार{% else %}News{% endif %}</p><h1>{% localized news "title" %}</h1><p>{{ news.published_at|date:"d M Y" }}</p></div></header>
+  <div class="section page-shell narrow-content prose-card">
+    {% if news.featured_image %}<img class="news-article__image" src="{{ news.featured_image.url }}" alt="{% localized news 'image_alt' news.title %}">{% endif %}
+    {% localized news "summary" "" as summary %}{% if summary %}<p class="news-article__summary">{{ summary|linebreaksbr }}</p>{% endif %}
+    {% localized news "body" "" as body %}{% if body %}<div class="rich-copy">{{ body|linebreaks }}</div>{% endif %}
+    <p><a class="text-link" href="{% site_url 'news-list' %}">← {% if site_language == 'ne' %}सबै समाचार{% else %}All news{% endif %}</a></p>
+  </div>
+</article>
+{% endblock %}

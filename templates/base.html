@@ -1,0 +1,218 @@
+{% load static site_extras %}
+{% localized site_profile "organization_name" "Samriddhi Sahakari" as schema_name %}
+{% localized site_profile "address" "Harion, Sarlahi, Nepal" as schema_address %}
+{% language_url "en" as english_url %}
+{% language_url "ne" as nepali_url %}
+<!doctype html>
+<html lang="{{ site_language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ seo_description|default:'Official website of Samriddhi Saving & Credit Cooperative Society Ltd. in Harion, Sarlahi, Nepal.' }}">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#063e34">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="alternate" hreflang="en" href="{{ request.scheme }}://{{ request.get_host }}{{ english_url }}">
+  <link rel="alternate" hreflang="ne" href="{{ request.scheme }}://{{ request.get_host }}{{ nepali_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{{ english_url }}">
+  <title>{% block title %}{{ seo_title|default:'Samriddhi Sahakari' }}{% endblock %}</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{% if site_language == 'ne' %}ne_NP{% else %}en_US{% endif %}">
+  <meta property="og:site_name" content="Samriddhi Sahakari">
+  <meta property="og:title" content="{{ seo_title|default:'Samriddhi Sahakari' }}">
+  <meta property="og:description" content="{{ seo_description|default:'Official website of Samriddhi Saving & Credit Cooperative Society Ltd.' }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  {% if seo_image %}
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ seo_image.url }}">
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ seo_image.url }}">
+  {% else %}
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/brand/samriddhi-seal.png' %}">
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/brand/samriddhi-seal.png' %}">
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ seo_title|default:'Samriddhi Sahakari' }}">
+  <meta name="twitter:description" content="{{ seo_description|default:'Official website of Samriddhi Saving & Credit Cooperative Society Ltd.' }}">
+  <link rel="icon" type="image/png" href="{% static 'images/brand/samriddhi-seal.png' %}">
+  <link rel="manifest" href="{% static 'site.webmanifest' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261029-service-savings-image-8">
+  <link rel="stylesheet" href="{% static 'css/brand-shell.css' %}?v=20261029-tablet-menu-layout-13">
+  {% block extrahead %}{% endblock %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FinancialService",
+    "name": "{{ schema_name|escapejs }}",
+    "alternateName": "{{ site_profile.nepali_name|default:''|escapejs }}",
+    "url": "{{ request.scheme }}://{{ request.get_host }}",
+    "logo": "{{ request.scheme }}://{{ request.get_host }}{% if site_profile and site_profile.logo %}{{ site_profile.logo.url }}{% else %}{% static 'images/brand/samriddhi-seal.png' %}{% endif %}",
+    "description": "{{ seo_description|default:'Official information website for Samriddhi Sahakari in Harion, Sarlahi, Nepal.'|escapejs }}",
+    "email": "{{ site_profile.email|default:'samriddhisahakari46@gmail.com'|escapejs }}",
+    "telephone": "{{ site_profile.phone|default:''|escapejs }}",
+    "areaServed": "{{ site_profile.locality|default:'Harion'|escapejs }}, {{ site_profile.region|default:'Sarlahi'|escapejs }}, {{ site_profile.country|default:'Nepal'|escapejs }}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ schema_address|escapejs }}",
+      "addressLocality": "{{ site_profile.locality|default:'Harion'|escapejs }}",
+      "addressRegion": "{{ site_profile.region|default:'Sarlahi'|escapejs }}",
+      "addressCountry": "{{ site_profile.country_code|default:'NP'|escapejs }}"
+    }{% if site_profile.latitude is not None and site_profile.longitude is not None %},
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "{{ site_profile.latitude }}",
+      "longitude": "{{ site_profile.longitude }}"
+    }{% endif %}{% if site_profile.opening_hours %},
+    "openingHours": "{{ site_profile.opening_hours|escapejs }}"{% endif %}
+  }
+  </script>
+  {% if article_schema %}
+    {% localized news "title" "News" as article_title %}
+    {% localized news "summary" "" as article_summary %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "{{ article_title|escapejs }}",
+      "description": "{{ article_summary|escapejs }}",
+      "datePublished": "{{ news.published_at|date:'c' }}",
+      "dateModified": "{{ news.updated_at|date:'c' }}",
+      "mainEntityOfPage": "{{ canonical_url }}",
+      "publisher": {"@type": "Organization", "name": "{{ schema_name|escapejs }}"}
+    }
+    </script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">{% if site_language == 'ne' %}मुख्य सामग्रीमा जानुहोस्{% else %}Skip to content{% endif %}</a>
+  <header class="site-header">
+    <div class="site-utility">
+      <div class="page-shell site-utility__inner">
+        <span class="site-utility__place"><span aria-hidden="true">⌖</span>{% localized site_profile "address" "Harion, Sarlahi, Nepal" %}</span>
+        <div class="site-utility__links">
+          {% if site_profile.phone %}<a href="tel:{{ site_profile.phone|phone_uri }}"><span aria-hidden="true">☎</span>{{ site_profile.phone }}</a>{% endif %}
+          {% if site_profile.email %}<a href="mailto:{{ site_profile.email }}"><span aria-hidden="true">✉</span>{{ site_profile.email }}</a>{% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="site-header__main">
+      <div class="page-shell site-header__inner">
+        <a class="brand" href="{% site_url 'home' %}" aria-label="Samriddhi Sahakari home">
+          <span class="brand__emblem"><img src="{% static 'images/brand/samriddhi-seal.png' %}" alt=""></span>
+          <span class="brand__type">
+            <strong>{% if site_profile.nepali_name %}{{ site_profile.nepali_name }}{% else %}समृद्धि सहकारी{% endif %}</strong>
+            <small>{{ site_profile.organization_name|default:'Samriddhi Saving & Credit Cooperative Society Ltd.' }}</small>
+          </span>
+        </a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="{% if site_language == 'ne' %}मेनु खोल्नुहोस्{% else %}Open menu{% endif %}">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation">
+          <a href="{% site_url 'home' %}">{% if site_language == 'ne' %}गृहपृष्ठ{% else %}Home{% endif %}</a>
+          <div class="nav-dropdown">
+            <button class="nav-dropdown__toggle" type="button" aria-expanded="false" aria-controls="about-navigation-menu">{% if site_language == 'ne' %}हाम्रो बारेमा{% else %}About{% endif %}<span aria-hidden="true">+</span></button>
+            <div class="nav-dropdown__panel" id="about-navigation-menu">
+              <a href="{% site_url 'about' %}">{% if site_language == 'ne' %}संस्थागत परिचय{% else %}Organization profile{% endif %}</a>
+              <a href="{% site_url 'chairman-message' %}">{% if site_language == 'ne' %}अध्यक्षको सन्देश{% else %}Chairman's message{% endif %}</a>
+              <a href="{% site_url 'team-list' %}">{% if site_language == 'ne' %}हाम्रो टिम{% else %}Our team{% endif %}</a>
+              <a href="{% site_url 'branch-list' %}">{% if site_language == 'ne' %}सेवा केन्द्रहरू{% else %}Service centers{% endif %}</a>
+            </div>
+          </div>
+          <a href="{% site_url 'service-list' %}">{% if site_language == 'ne' %}सेवाहरू{% else %}Services{% endif %}</a>
+          <div class="nav-dropdown">
+            <button class="nav-dropdown__toggle" type="button" aria-expanded="false" aria-controls="resources-navigation-menu">{% if site_language == 'ne' %}स्रोतहरू{% else %}Resources{% endif %}<span aria-hidden="true">+</span></button>
+            <div class="nav-dropdown__panel" id="resources-navigation-menu">
+              <a href="{% site_url 'report-list' %}">{% if site_language == 'ne' %}प्रतिवेदनहरू{% else %}Reports{% endif %}</a>
+              <a href="{% site_url 'download-list' %}">{% if site_language == 'ne' %}पुस्तिकाहरू{% else %}Booklets{% endif %}</a>
+              <a href="{% site_url 'calendar' %}">{% if site_language == 'ne' %}क्यालेन्डर{% else %}Calendar{% endif %}</a>
+            </div>
+          </div>
+          <div class="nav-dropdown">
+            <button class="nav-dropdown__toggle" type="button" aria-expanded="false" aria-controls="updates-navigation-menu">{% if site_language == 'ne' %}अपडेटहरू{% else %}Updates{% endif %}<span aria-hidden="true">+</span></button>
+            <div class="nav-dropdown__panel" id="updates-navigation-menu">
+              <a href="{% site_url 'news-list' %}">{% if site_language == 'ne' %}समाचार{% else %}News{% endif %}</a>
+              <a href="{% site_url 'notice-list' %}">{% if site_language == 'ne' %}सूचनाहरू{% else %}Notices{% endif %}</a>
+              <a href="{% site_url 'gallery-list' %}">{% if site_language == 'ne' %}तस्बिर संग्रह{% else %}Gallery{% endif %}</a>
+            </div>
+          </div>
+          <a class="nav-action" href="{% site_url 'contact' %}">{% if site_language == 'ne' %}सम्पर्क गर्नुहोस्{% else %}Contact us{% endif %}<span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <a class="floating-language-switch" href="{% if site_language == 'ne' %}{{ english_url }}{% else %}{{ nepali_url }}{% endif %}" lang="{% if site_language == 'ne' %}en{% else %}ne{% endif %}">
+    {% if site_language == 'ne' %}English{% else %}नेपाली{% endif %}
+  </a>
+
+  {% if messages %}
+    <div class="page-shell flash-messages" aria-live="polite">
+      {% for message in messages %}<div class="flash flash--{{ message.tags }}">{{ message }}</div>{% endfor %}
+    </div>
+  {% endif %}
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-top">
+      <div class="footer-brand">
+        <img class="footer-mark" src="{% static 'images/brand/samriddhi-seal.png' %}" alt="Samriddhi cooperative seal">
+        <p class="footer-motto">{% localized site_profile "motto" "A member-focused cooperative information portal." %}</p>
+        <div class="social-links" aria-label="Social media links">
+          {% if site_profile.facebook_url %}<a href="{{ site_profile.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook">f</a>{% endif %}
+          {% if site_profile.instagram_url %}<a href="{{ site_profile.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram">◎</a>{% endif %}
+          {% if site_profile.linkedin_url %}<a href="{{ site_profile.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>{% endif %}
+          {% if site_profile.youtube_url %}<a href="{{ site_profile.youtube_url }}" target="_blank" rel="noopener" aria-label="YouTube">▶</a>{% endif %}
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <h2>{% if site_language == 'ne' %}हाम्रा सेवाहरू{% else %}Our services{% endif %}</h2>
+        <ul>
+          {% for link in footer_service_links %}
+            {% content_url link.url as link_url %}<li><a href="{{ link_url }}"{% if link.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{% localized link "label" %}</a></li>
+          {% empty %}
+            <li><a href="{% site_url 'service-list' %}">{% if site_language == 'ne' %}सेवाहरू हेर्नुहोस्{% else %}Explore services{% endif %}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h2>{% if site_language == 'ne' %}द्रुत लिङ्कहरू{% else %}Quick links{% endif %}</h2>
+        <ul>
+          {% for link in footer_quick_links %}
+            {% content_url link.url as link_url %}<li><a href="{{ link_url }}"{% if link.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{% localized link "label" %}</a></li>
+          {% empty %}
+            <li><a href="{% site_url 'about' %}">{% if site_language == 'ne' %}हाम्रो बारेमा{% else %}About us{% endif %}</a></li>
+            <li><a href="{% site_url 'branch-list' %}">{% if site_language == 'ne' %}सेवा केन्द्र{% else %}Service centers{% endif %}</a></li>
+            <li><a href="{% site_url 'calendar' %}">{% if site_language == 'ne' %}क्यालेन्डर{% else %}Calendar{% endif %}</a></li>
+            <li><a href="{% site_url 'contact' %}">{% if site_language == 'ne' %}सम्पर्क{% else %}Contact{% endif %}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h2>{% if site_language == 'ne' %}महत्त्वपूर्ण लिङ्कहरू{% else %}Important links{% endif %}</h2>
+        <ul>
+          {% for link in footer_important_links %}
+            {% content_url link.url as link_url %}<li><a href="{{ link_url }}"{% if link.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{% localized link "label" %}</a></li>
+          {% empty %}
+            <li>{% if site_language == 'ne' %}आधिकारिक लिङ्कहरू व्यवस्थापनबाट थपिनेछन्।{% else %}Official links can be added in the staff CMS.{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-contact-strip">
+      <div class="page-shell footer-contact-grid">
+        <a href="mailto:{{ site_profile.email }}"><span>✉</span><strong>{% if site_language == 'ne' %}इमेल{% else %}Email{% endif %}</strong>{{ site_profile.email }}</a>
+        <span><span>⌖</span><strong>{% if site_language == 'ne' %}स्थान{% else %}Location{% endif %}</strong>{% localized site_profile "address" "Harion, Sarlahi, Nepal" %}</span>
+        <a href="tel:{{ site_profile.phone|phone_uri }}"><span>☎</span><strong>{% if site_language == 'ne' %}फोन{% else %}Phone{% endif %}</strong>{{ site_profile.phone }}</a>
+      </div>
+    </div>
+    <div class="page-shell footer-bottom">
+      <span>© {% now "Y" %} {{ schema_name }}.</span>
+      <a href="{% if site_language == 'ne' %}{{ english_url }}{% else %}{{ nepali_url }}{% endif %}">{% if site_language == 'ne' %}English{% else %}नेपाली{% endif %}</a>
+    </div>
+  </footer>
+  <script src="{% static 'js/site.js' %}?v=20261030-photo-left-slide-18"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% load site_extras %}
+<section class="inner-hero" data-inner-hero-carousel data-carousel-interval="500">
+  <div class="inner-hero__carousel" aria-hidden="true">
+    {% if page_content and page_content.hero_image %}
+      <div class="inner-hero__slide is-active"><img src="{{ page_content.hero_image.url }}" alt=""></div>
+    {% endif %}
+    {% for slide in inner_hero_slides %}
+      <div class="inner-hero__slide{% if not page_content.hero_image and forloop.first %} is-active{% endif %}"><img src="{{ slide.image.url }}" alt=""></div>
+    {% empty %}
+      {% if not page_content.hero_image %}<div class="inner-hero__slide inner-hero__slide--fallback is-active"></div>{% endif %}
+    {% endfor %}
+  </div>
+  <div class="page-shell inner-hero__content">
+    <p class="section-kicker">{% localized page_content "eyebrow" eyebrow_fallback %}</p>
+    <h1>{% localized page_content "heading" heading_fallback %}</h1>
+    <p>{% localized page_content "introduction" intro_fallback %}</p>
+  </div>
+  <button class="inner-hero__arrow inner-hero__arrow--previous" type="button" data-inner-hero-previous aria-label="Previous photograph">‹</button>
+  <button class="inner-hero__arrow inner-hero__arrow--next" type="button" data-inner-hero-next aria-label="Next photograph">›</button>
+</section>

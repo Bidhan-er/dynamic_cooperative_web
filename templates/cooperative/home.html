@@ -1,0 +1,552 @@
+{% extends 'base.html' %}
+{% load static site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block extrahead %}
+  <link rel="stylesheet" href="{% static 'css/brand-home.css' %}?v=20261030-photo-left-slide-16">
+{% endblock %}
+{% block content %}
+{% if ticker_messages or ticker_notices %}
+  <section class="home-latest" aria-label="{% if site_language == 'ne' %}ताजा सूचनाहरू{% else %}Latest notices{% endif %}">
+    <div class="page-shell home-latest__inner">
+      <p class="home-latest__label"><span aria-hidden="true">✦</span>{% if site_language == 'ne' %}महत्वपूर्ण जानकारी{% else %}Important updates{% endif %}</p>
+      <div class="home-latest__items" role="list" data-notice-ticker data-notice-ticker-interval="3600">
+        {% if ticker_messages %}
+          {% for item in ticker_messages %}
+            <span class="home-latest__item{% if forloop.first %} is-active{% endif %}" role="listitem"{% if not forloop.first %} aria-hidden="true"{% endif %}><span class="home-latest__number">{{ forloop.counter }}</span><span class="home-latest__title">{% localized item "message" %}</span></span>
+          {% endfor %}
+        {% else %}
+          {% for item in ticker_notices %}
+            <a class="home-latest__item{% if forloop.first %} is-active{% endif %}" href="{% site_url 'notice-detail' item.pk %}" role="listitem"{% if not forloop.first %} aria-hidden="true"{% endif %}><span class="home-latest__number">{{ forloop.counter }}</span><span class="home-latest__title">{% localized item "title" %}</span></a>
+          {% endfor %}
+        {% endif %}
+      </div>
+      <a class="home-latest__all" href="{% site_url 'notice-list' %}">{% if site_language == 'ne' %}सबै सूचना{% else %}All notices{% endif %}<span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+{% endif %}
+
+<section class="home-intro" aria-labelledby="home-intro-heading">
+  <div class="home-intro__copy home-highlight-carousel" data-carousel data-carousel-interval="5200" data-random-start="true" aria-roledescription="carousel" aria-label="{% if site_language == 'ne' %}मुख्य सहकारी जानकारी{% else %}Important cooperative highlights{% endif %}">
+    <div class="home-highlight-carousel__track">
+      {% for slide in slides %}
+        {% localized slide "title" "Samriddhi Sahakari" as slide_title %}
+        {% localized slide "subtitle" "" as slide_subtitle %}
+        <article class="hero-slide home-highlight-slide{% if forloop.first %} is-active{% endif %}" aria-roledescription="slide" aria-label="{% if site_language == 'ne' %}मुख्य जानकारी {{ forloop.counter }} मध्ये {{ slides|length }}{% else %}Highlight {{ forloop.counter }} of {{ slides|length }}{% endif %}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+          <p class="home-intro__eyebrow">{% if site_language == 'ne' %}मुख्य सहकारी जानकारी{% else %}Important highlight{% endif %}</p>
+          <h1 id="{% if forloop.first %}home-intro-heading{% else %}home-highlight-{{ forloop.counter }}{% endif %}">{{ slide_title }}</h1>
+          {% if slide_subtitle %}<p class="home-intro__summary">{{ slide_subtitle }}</p>{% else %}<p class="home-intro__summary">{% if site_language == 'ne' %}सदस्य-केन्द्रित बचत, ऋण र सहकारी सेवासम्बन्धी स्पष्ट जानकारी।{% else %}Member-focused savings, loan, and cooperative services with clear information and support.{% endif %}</p>{% endif %}
+          <div class="home-intro__actions">
+            {% if slide.button_url %}
+              {% content_url slide.button_url as highlight_url %}
+              <a class="button home-intro__primary" href="{{ highlight_url }}">{% localized slide "button_label" "Learn more" %}<span aria-hidden="true">→</span></a>
+            {% else %}
+              <a class="button home-intro__primary" href="{% site_url 'service-list' %}">{% if site_language == 'ne' %}सेवाहरू हेर्नुहोस्{% else %}Explore services{% endif %}<span aria-hidden="true">→</span></a>
+            {% endif %}
+            <a class="button home-intro__secondary" href="{% site_url 'contact' %}">{% if site_language == 'ne' %}सम्पर्क गर्नुहोस्{% else %}Contact us{% endif %}</a>
+          </div>
+        </article>
+      {% empty %}
+        <article class="hero-slide home-highlight-slide is-active" aria-roledescription="slide" aria-label="{% if site_language == 'ne' %}मुख्य जानकारी{% else %}Important cooperative highlight{% endif %}" aria-hidden="false">
+          <p class="home-intro__eyebrow">{% if site_language == 'ne' %}आधिकारिक सहकारी पोर्टल{% else %}Official cooperative portal{% endif %}</p>
+          <h1 id="home-intro-heading">{% localized site_profile "about_heading" "Together with our members" %}</h1>
+          <p class="home-intro__summary">{% localized site_profile "introduction" "Clear, member-focused information from Samriddhi Sahakari." %}</p>
+          <div class="home-intro__actions">
+            <a class="button home-intro__primary" href="{% site_url 'about' %}">{% if site_language == 'ne' %}हाम्रो बारेमा{% else %}About us{% endif %}<span aria-hidden="true">→</span></a>
+            <a class="button home-intro__secondary" href="{% site_url 'contact' %}">{% if site_language == 'ne' %}सम्पर्क गर्नुहोस्{% else %}Contact us{% endif %}</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    {% if slides|length > 1 %}
+      <div class="home-highlight-carousel__controls" aria-label="{% if site_language == 'ne' %}मुख्य जानकारी नियन्त्रणहरू{% else %}Highlight controls{% endif %}">
+        <button type="button" data-carousel-previous aria-label="{% if site_language == 'ne' %}अघिल्लो जानकारी{% else %}Previous highlight{% endif %}">‹</button>
+        <button type="button" data-carousel-next aria-label="{% if site_language == 'ne' %}अर्को जानकारी{% else %}Next highlight{% endif %}">›</button>
+      </div>
+      <div class="home-highlight-carousel__dots" aria-label="{% if site_language == 'ne' %}मुख्य जानकारी चयन{% else %}Highlight selection{% endif %}">
+        {% for slide in slides %}<button type="button" data-carousel-dot="{{ forloop.counter0 }}" class="{% if forloop.first %}is-active{% endif %}" aria-label="{% if site_language == 'ne' %}मुख्य जानकारी {{ forloop.counter }} मा जानुहोस्{% else %}Go to highlight {{ forloop.counter }}{% endif %}"></button>{% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="home-photo-carousel" data-photo-carousel data-photo-carousel-interval="2200" aria-roledescription="carousel" aria-label="{% if site_language == 'ne' %}सहकारीका तस्बिरहरू{% else %}Cooperative photographs{% endif %}">
+    <div class="home-photo-carousel__track">
+      {% for photo_slide in photo_slides %}
+        {% localized photo_slide "title" "Samriddhi Sahakari" as photo_title %}
+        <figure class="home-photo-slide{% if forloop.first %} is-active{% endif %}" aria-roledescription="slide" aria-label="{% if site_language == 'ne' %}तस्बिर {{ forloop.counter }} मध्ये {{ photo_slides|length }}{% else %}Photo {{ forloop.counter }} of {{ photo_slides|length }}{% endif %}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+          <div class="home-photo-slide__media"><img src="{{ photo_slide.image.url }}" alt="{% localized photo_slide 'image_alt' photo_title %}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></div>
+          <figcaption class="home-photo-carousel__meta"><span>{{ photo_title }}</span></figcaption>
+        </figure>
+      {% empty %}
+        <figure class="home-photo-slide home-photo-slide--fallback is-active" aria-roledescription="slide" aria-label="{% if site_language == 'ne' %}तस्बिर १ मध्ये १{% else %}Photo 1 of 1{% endif %}" aria-hidden="false">
+          <div class="home-photo-slide__media home-photo-slide__fallback">
+            <img src="{% static 'images/brand/samriddhi-seal.png' %}" alt="{% if site_language == 'ne' %}समृद्धि सहकारीको आधिकारिक छाप{% else %}Samriddhi cooperative official seal{% endif %}">
+            <p>{% if site_language == 'ne' %}सहकारीका तस्बिरहरू व्यवस्थापनबाट थप्नुहोस्।{% else %}Add cooperative photographs in Admin → Home right-side photos.{% endif %}</p>
+          </div>
+          <figcaption class="home-photo-carousel__meta"><span>{% if site_language == 'ne' %}समृद्धि सहकारी{% else %}Samriddhi Sahakari{% endif %}</span></figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+    {% if photo_slides|length > 1 %}
+      <button class="home-photo-carousel__previous" type="button" data-photo-carousel-previous aria-label="{% if site_language == 'ne' %}अघिल्लो तस्बिर{% else %}Previous photo{% endif %}">‹</button>
+      <button class="home-photo-carousel__next" type="button" data-photo-carousel-next aria-label="{% if site_language == 'ne' %}अर्को तस्बिर{% else %}Next photo{% endif %}">›</button>
+      <div class="home-photo-carousel__dots" aria-label="{% if site_language == 'ne' %}तस्बिर चयन{% else %}Photo selection{% endif %}">
+        {% for photo_slide in photo_slides %}<button type="button" data-photo-carousel-dot="{{ forloop.counter0 }}" class="{% if forloop.first %}is-active{% endif %}" aria-label="{% if site_language == 'ne' %}तस्बिर {{ forloop.counter }} मा जानुहोस्{% else %}Go to photo {{ forloop.counter }}{% endif %}"></button>{% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="home-message-section" aria-label="{% if site_language == 'ne' %}मुख्य सहकारी जानकारी{% else %}Featured cooperative information{% endif %}">
+  <div class="home-message-carousel" data-carousel data-carousel-interval="6500" aria-roledescription="carousel" aria-label="{% if site_language == 'ne' %}मुख्य जानकारी{% else %}Featured information{% endif %}">
+    <div class="home-message-carousel__track">
+      {% for slide in slides %}
+        {% localized slide "title" "Samriddhi Sahakari" as slide_title %}
+        {% localized slide "subtitle" "" as slide_subtitle %}
+        <article class="hero-slide home-message-slide{% if forloop.first %} is-active{% endif %}" aria-roledescription="slide" aria-label="{% if site_language == 'ne' %}सन्देश {{ forloop.counter }} मध्ये {{ slides|length }}{% else %}Message {{ forloop.counter }} of {{ slides|length }}{% endif %}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+          <div class="home-message-slide__inner">
+            <p class="home-message-slide__eyebrow">{% if site_language == 'ne' %}सदस्य सेवा{% else %}Member services{% endif %}</p>
+            <h2>{{ slide_title }}</h2>
+            {% if slide_subtitle %}<p class="home-message-slide__summary">{{ slide_subtitle }}</p>{% endif %}
+            <div class="home-message-slide__actions">
+              {% if slide.button_url %}
+                {% content_url slide.button_url as message_slide_url %}
+                <a class="button hero-slide__primary" href="{{ message_slide_url }}">{% localized slide "button_label" "Learn more" %}<span aria-hidden="true">→</span></a>
+              {% else %}
+                <a class="button hero-slide__primary" href="{% site_url 'service-list' %}">{% if site_language == 'ne' %}सेवाहरू हेर्नुहोस्{% else %}Explore services{% endif %}<span aria-hidden="true">→</span></a>
+              {% endif %}
+              <a class="button hero-slide__secondary" href="{% site_url 'contact' %}">{% if site_language == 'ne' %}सम्पर्क गर्नुहोस्{% else %}Contact cooperative{% endif %}</a>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <article class="hero-slide home-message-slide is-active" aria-roledescription="slide" aria-label="{% if site_language == 'ne' %}सन्देश १ मध्ये १{% else %}Message 1 of 1{% endif %}" aria-hidden="false">
+          <div class="home-message-slide__inner">
+            <p class="home-message-slide__eyebrow">{% if site_language == 'ne' %}सदस्य सेवा{% else %}Member services{% endif %}</p>
+            <h2>{% localized site_profile "organization_name" "Samriddhi Sahakari" %}</h2>
+            <p class="home-message-slide__summary">{% localized site_profile "tagline" "Cooperative information for members and the community in Harion, Sarlahi." %}</p>
+            <div class="home-message-slide__actions">
+              <a class="button hero-slide__primary" href="{% site_url 'service-list' %}">{% if site_language == 'ne' %}सेवाहरू हेर्नुहोस्{% else %}Explore services{% endif %}<span aria-hidden="true">→</span></a>
+              <a class="button hero-slide__secondary" href="{% site_url 'contact' %}">{% if site_language == 'ne' %}सम्पर्क गर्नुहोस्{% else %}Contact cooperative{% endif %}</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    {% if slides|length > 1 %}
+      <button class="carousel-arrow carousel-arrow--previous" type="button" data-carousel-previous aria-label="{% if site_language == 'ne' %}अघिल्लो सन्देश{% else %}Previous message{% endif %}">‹</button>
+      <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next aria-label="{% if site_language == 'ne' %}अर्को सन्देश{% else %}Next message{% endif %}">›</button>
+      <div class="carousel-dots" aria-label="{% if site_language == 'ne' %}सन्देश चयन{% else %}Message selection{% endif %}">
+        {% for slide in slides %}<button type="button" data-carousel-dot="{{ forloop.counter0 }}" class="{% if forloop.first %}is-active{% endif %}" aria-label="{% if site_language == 'ne' %}सन्देश {{ forloop.counter }} मा जानुहोस्{% else %}Go to message {{ forloop.counter }}{% endif %}"></button>{% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="page-shell hero-resources" aria-label="{% if site_language == 'ne' %}द्रुत डाउनलोड{% else %}Quick downloads{% endif %}">
+  <aside class="quick-downloads quick-downloads--compact">
+    <div class="quick-downloads__heading">
+      <p class="section-kicker section-kicker--green">{% if site_language == 'ne' %}सदस्य स्रोतहरू{% else %}Member resources{% endif %}</p>
+      <h2>{% if site_language == 'ne' %}फारम र डाउनलोड{% else %}Forms &amp; downloads{% endif %}</h2>
+    </div>
+    <div class="quick-downloads__list">
+      {% for item in quick_downloads %}
+        <a href="{{ item.document.url }}"><span aria-hidden="true">⇩</span>{% localized item "title" %}</a>
+      {% empty %}
+        <p>{% if site_language == 'ne' %}प्रमाणित फारमहरू व्यवस्थापनबाट थपिनेछन्।{% else %}Approved forms will be added by staff here.{% endif %}</p>
+      {% endfor %}
+    </div>
+    <a class="text-link quick-downloads__all" href="{% site_url 'download-list' %}">{% if site_language == 'ne' %}सबै डाउनलोड हेर्नुहोस्{% else %}View all downloads{% endif %} <span aria-hidden="true">→</span></a>
+  </aside>
+</section>
+
+{% if shortcut_services %}
+  <section class="page-shell service-shortcuts" aria-label="{% if site_language == 'ne' %}मुख्य सेवाहरू{% else %}Key services{% endif %}">
+    {% for service in shortcut_services %}
+      <a href="{% site_url 'service-detail' service.slug %}"><span class="service-shortcuts__icon" aria-hidden="true">{{ service.icon }}</span>{% localized service "title" %}<span aria-hidden="true">→</span></a>
+    {% endfor %}
+  </section>
+{% endif %}
+
+<section class="section page-shell about-showcase">
+  <div class="about-showcase__copy">
+    <p class="section-kicker section-kicker--green">{% localized sections.about "eyebrow" "About us" %}</p>
+    <h2>{% localized sections.about "heading" "A cooperative information portal for Harion, Sarlahi" %}</h2>
+    <p>{% localized sections.about "body" site_profile.introduction %}</p>
+    <a class="text-link" href="{% site_url 'about' %}">{% localized sections.about "button_label" "Learn more" %} <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="about-showcase__image">
+    {% if sections.about.image %}
+      <img src="{{ sections.about.image.url }}" alt="{% localized sections.about "heading" "About Samriddhi Sahakari" %}">
+    {% else %}
+      <div class="about-showcase__mark"><img src="{% static 'images/brand/samriddhi-seal.png' %}" alt="Samriddhi cooperative seal"></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="benefits-section">
+  <div class="page-shell benefits-section__grid">
+    <div>
+      <p class="section-kicker">{% localized sections.benefits "eyebrow" "Our benefits" %}</p>
+      <h2>{% localized sections.benefits "heading" "Clear support for members and the community" %}</h2>
+      <p>{% localized sections.benefits "body" "Explore approved service information, notices, reports, and document downloads in one official place." %}</p>
+    </div>
+    <div class="benefit-list">
+      {% for benefit in benefits %}
+        <article><span aria-hidden="true">{{ benefit.icon }}</span><div><h3>{% localized benefit "title" %}</h3><p>{% localized benefit "description" %}</p></div></article>
+      {% empty %}
+        <p class="benefit-list__empty">{% if site_language == 'ne' %}सदस्य लाभसम्बन्धी जानकारी व्यवस्थापनबाट थपिनेछ।{% else %}Member benefit information will be published by authorized staff.{% endif %}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if metrics %}
+<section class="our-numbers" aria-labelledby="our-numbers-heading">
+  <div class="page-shell our-numbers__inner">
+    <header class="our-numbers__heading">
+      <p class="our-numbers__eyebrow">{% if site_language == 'ne' %}हाम्रा तथ्याङ्कहरू{% else %}Our numbers{% endif %}</p>
+      <h2 id="our-numbers-heading">{% localized sections.metrics "heading" "Strength in our community" %}</h2>
+      <p>{% localized sections.metrics "body" "Verified organizational figures published by Samriddhi Sahakari." %}</p>
+      <span class="our-numbers__accent" aria-hidden="true"><i></i><b></b><i></i></span>
+    </header>
+    <div class="our-numbers__grid">
+      {% for metric in metrics %}
+        <article class="our-number-card">
+          <span class="our-number-card__icon" aria-hidden="true">{% if forloop.counter == 1 %}◉{% elif forloop.counter == 2 %}₹{% elif forloop.counter == 3 %}↗{% elif forloop.counter == 4 %}⌖{% elif forloop.counter == 5 %}◷{% else %}✓{% endif %}</span>
+          <strong class="our-number-card__value metric-counter" data-counter="{{ metric.value }}">{{ metric.value }}</strong>
+          <h3 class="our-number-card__label">{% localized metric "label" %}</h3>
+          {% if metric.note %}<p class="our-number-card__note">{% localized metric "note" %}</p>{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="leadership-messages" aria-labelledby="leadership-messages-heading">
+  <div class="page-shell leadership-messages__inner">
+    <header class="leadership-messages__heading">
+      <p class="leadership-messages__eyebrow">{% if site_language == 'ne' %}नेतृत्वका सन्देशहरू{% else %}Leadership messages{% endif %}</p>
+      <h2 id="leadership-messages-heading">{% if site_language == 'ne' %}हाम्रो नेतृत्वका भनाइहरू{% else %}Words from our leadership{% endif %}</h2>
+      <span class="leadership-messages__accent" aria-hidden="true"><i></i><b></b><i></i></span>
+    </header>
+
+    {% if chairman_message or chairman_name or ceo_message or ceo_name %}
+      <div class="leadership-messages__list">
+        {% if chairman_message or chairman_name %}
+          <article class="leadership-message leadership-message--chairman" id="chairman-message">
+            <figure class="leadership-message__photo">
+              {% if site_profile.chairman_photo %}
+                <img src="{{ site_profile.chairman_photo.url }}" alt="{% if chairman_name %}{{ chairman_name }}{% else %}{% if site_language == 'ne' %}समृद्धि सहकारी अध्यक्ष{% else %}Samriddhi cooperative chairperson{% endif %}{% endif %}" loading="lazy">
+              {% else %}
+                <div class="leadership-message__seal"><img src="{% static 'images/brand/samriddhi-seal.png' %}" alt=""></div>
+              {% endif %}
+              <span class="leadership-message__quote-mark" aria-hidden="true">“</span>
+            </figure>
+            <div class="leadership-message__content">
+              <p class="leadership-message__label">{% if site_language == 'ne' %}अध्यक्षको सन्देश{% else %}Chairperson's message{% endif %}</p>
+              <h3>{% if chairman_message_title %}{{ chairman_message_title }}{% elif site_language == 'ne' %}सदस्य र समुदायका लागि सन्देश{% else %}A message for members and our community{% endif %}</h3>
+              {% if chairman_message %}
+                <div class="leadership-message__excerpt">{{ chairman_message|truncatewords:72|linebreaksbr }}</div>
+              {% else %}
+                <p class="leadership-message__excerpt">{% if site_language == 'ne' %}पूर्ण सन्देश व्यवस्थापनबाट प्रकाशित गरिनेछ।{% else %}The full message will be published by the cooperative staff.{% endif %}</p>
+              {% endif %}
+              <footer class="leadership-message__signature">
+                <span class="leadership-message__avatar" aria-hidden="true">✦</span>
+                <span>{% if chairman_name %}<strong>{{ chairman_name }}</strong>{% endif %}<small>{% if site_language == 'ne' %}अध्यक्ष{% else %}Chairperson{% endif %}</small></span>
+              </footer>
+              <a class="leadership-message__read-more" href="{% site_url 'chairman-message' %}">{% if site_language == 'ne' %}पूरा सन्देश पढ्नुहोस्{% else %}Read full message{% endif %}<span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        {% endif %}
+
+        {% if ceo_message or ceo_name %}
+          <article class="leadership-message leadership-message--ceo" id="ceo-message">
+            <div class="leadership-message__content">
+              <p class="leadership-message__label">{% if ceo_role %}{{ ceo_role }}{% elif site_language == 'ne' %}प्रमुख कार्यकारीको सन्देश{% else %}Chief executive message{% endif %}</p>
+              <h3>{% if ceo_message_title %}{{ ceo_message_title }}{% elif site_language == 'ne' %}सदस्य वृद्धि र जिम्मेवार सेवा{% else %}Member growth and responsible service{% endif %}</h3>
+              {% if ceo_message %}
+                <div class="leadership-message__excerpt">{{ ceo_message|truncatewords:72|linebreaksbr }}</div>
+              {% else %}
+                <p class="leadership-message__excerpt">{% if site_language == 'ne' %}पूर्ण सन्देश व्यवस्थापनबाट प्रकाशित गरिनेछ।{% else %}The full message will be published by the cooperative staff.{% endif %}</p>
+              {% endif %}
+              <footer class="leadership-message__signature">
+                <span class="leadership-message__avatar" aria-hidden="true">✦</span>
+                <span>{% if ceo_name %}<strong>{{ ceo_name }}</strong>{% endif %}<small>{% if ceo_role %}{{ ceo_role }}{% elif site_language == 'ne' %}प्रमुख कार्यकारी{% else %}Chief executive{% endif %}</small></span>
+              </footer>
+              {% if ceo_message %}
+                <details class="leadership-message__full">
+                  <summary>{% if site_language == 'ne' %}पूरा सन्देश पढ्नुहोस्{% else %}Read full message{% endif %}<span aria-hidden="true">→</span></summary>
+                  <div>{{ ceo_message|linebreaksbr }}</div>
+                </details>
+              {% endif %}
+            </div>
+            <figure class="leadership-message__photo">
+              {% if site_profile.ceo_photo %}
+                <img src="{{ site_profile.ceo_photo.url }}" alt="{% if ceo_name %}{{ ceo_name }}{% else %}{% if site_language == 'ne' %}समृद्धि सहकारी नेतृत्व{% else %}Samriddhi cooperative leadership{% endif %}{% endif %}" loading="lazy">
+              {% else %}
+                <div class="leadership-message__seal"><img src="{% static 'images/brand/samriddhi-seal.png' %}" alt=""></div>
+              {% endif %}
+              <span class="leadership-message__quote-mark" aria-hidden="true">“</span>
+            </figure>
+          </article>
+        {% endif %}
+      </div>
+    {% else %}
+      <article class="leadership-message__placeholder">
+        <span aria-hidden="true">✦</span>
+        <div>
+          <h3>{% if site_language == 'ne' %}नेतृत्वका सन्देशहरू थप्नुहोस्{% else %}Add leadership messages{% endif %}</h3>
+          <p>{% if site_language == 'ne' %}व्यवस्थापनको Organization profile मा अध्यक्ष वा प्रमुख कार्यकारीको नाम, सन्देश र फोटो थपेपछि यी सन्देशहरू यहाँ देखिन्छन्।{% else %}Add the chairperson or chief executive's name, message, and photo in Admin → Organization profile to publish them here.{% endif %}</p>
+        </div>
+      </article>
+    {% endif %}
+  </div>
+</section>
+
+<section class="feedback-section">
+  <div class="page-shell feedback-section__grid">
+    <div>
+      <p class="section-kicker">{% localized sections.feedback "eyebrow" "Your feedback" %}</p>
+      <h2>{% localized sections.feedback "heading" "Your feedback matters to us" %}</h2>
+      <p>{% localized sections.feedback "body" "Share general feedback to help the cooperative improve its public information service." %}</p>
+    </div>
+    <form class="compact-form" action="{% site_url 'submit-feedback' %}" method="post" novalidate>
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <div class="compact-form__row"><div><label for="{{ feedback_form.name.id_for_label }}">{% if site_language == 'ne' %}नाम{% else %}Name{% endif %}</label>{{ feedback_form.name }}</div><div><label for="{{ feedback_form.phone.id_for_label }}">{% if site_language == 'ne' %}फोन{% else %}Phone{% endif %}</label>{{ feedback_form.phone }}</div></div>
+      <label for="{{ feedback_form.email.id_for_label }}">{% if site_language == 'ne' %}इमेल{% else %}Email{% endif %}</label>{{ feedback_form.email }}
+      <label for="{{ feedback_form.message.id_for_label }}">{% if site_language == 'ne' %}सन्देश{% else %}Message{% endif %}</label>{{ feedback_form.message }}
+      <button class="button button--red" type="submit">{% if site_language == 'ne' %}प्रतिक्रिया पठाउनुहोस्{% else %}Send feedback{% endif %}</button>
+    </form>
+  </div>
+</section>
+
+<section class="service-showcase">
+  <div class="page-shell">
+    <header class="service-showcase__heading">
+      <div>
+        <p class="section-kicker">{% localized sections.services "eyebrow" "Our services" %}</p>
+        <h2>{% localized sections.services "heading" "Explore our service areas" %}</h2>
+      </div>
+      <p>{% localized sections.services "body" "Service descriptions are reviewed and published by authorized cooperative staff." %}</p>
+    </header>
+    <div class="feature-service-grid">
+      {% for service in services %}
+        <a class="feature-service-card" href="{% site_url 'service-detail' service.slug %}">
+          <span class="feature-service-card__top" aria-hidden="true">{% if service.image %}<img src="{{ service.image.url }}" alt="">{% else %}<i>{{ service.icon }}</i>{% endif %}</span>
+          <span class="feature-service-card__body">
+            <small>{% if site_language == 'ne' %}सहकारी सेवा{% else %}Cooperative service{% endif %}</small>
+            <strong>{% localized service "title" %}</strong>
+            <span>{% localized service "short_description" %}</span>
+            <b>{% if site_language == 'ne' %}थप जानकारी{% else %}Learn more{% endif %} →</b>
+          </span>
+        </a>
+      {% empty %}
+        <p class="empty-copy empty-copy--light">{% if site_language == 'ne' %}सेवा जानकारी व्यवस्थापनबाट थपिनेछ।{% else %}Service information will be published by authorized staff.{% endif %}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <div class="page-shell testimonial-layout">
+  <div class="testimonial-area">
+    <p class="section-kicker section-kicker--green">{% localized sections.testimonials "eyebrow" "Member voices" %}</p>
+    <h2>{% localized sections.testimonials "heading" "What members share" %}</h2>
+    <div class="testimonial-cards" data-testimonial-carousel>
+      {% for testimonial in testimonials %}
+        <article class="testimonial-card{% if forloop.first %} is-active{% endif %}"><span class="quote-mark" aria-hidden="true">“</span><blockquote>{% localized testimonial "quote" %}</blockquote><footer>{% if testimonial.photo %}<img src="{{ testimonial.photo.url }}" alt="{% localized testimonial "name" %}">{% endif %}<div><strong>{% localized testimonial "name" %}</strong><span>{% localized testimonial "role" "Member" %}</span></div></footer></article>
+      {% empty %}
+        <p class="empty-copy">{% if site_language == 'ne' %}सदस्यको सहमतिमा प्रतिक्रिया प्रकाशित गरिनेछ।{% else %}Member feedback will be published here with permission.{% endif %}</p>
+      {% endfor %}
+    </div>
+  </div>
+  <aside class="officer-card">
+    <span class="officer-card__icon" aria-hidden="true">◎</span>
+    <p class="section-kicker">{% if site_language == 'ne' %}सूचना अधिकारी{% else %}Information officer{% endif %}</p>
+    {% if information_officer %}
+      <h2>{% localized information_officer "name" %}</h2><p>{% localized information_officer "role" %}</p>{% if information_officer.phone %}<a href="tel:{{ information_officer.phone|phone_uri }}">{{ information_officer.phone }}</a>{% endif %}
+    {% elif site_profile.information_officer_name %}
+      <h2>{% localized site_profile "information_officer_name" %}</h2><p>{% localized site_profile "information_officer_role" %}</p>{% if site_profile.information_officer_phone %}<a href="tel:{{ site_profile.information_officer_phone|phone_uri }}">{{ site_profile.information_officer_phone }}</a>{% endif %}
+    {% else %}
+      <h2>{% if site_language == 'ne' %}जानकारी चाँडै{% else %}Details coming soon{% endif %}</h2><p>{% if site_language == 'ne' %}अधिकृत विवरण व्यवस्थापनबाट थपिनेछ।{% else %}Authorized staff can add information-officer details in the CMS.{% endif %}</p>
+    {% endif %}
+  </aside>
+  </div>
+</section>
+
+<section class="home-updates" aria-label="{% if site_language == 'ne' %}समाचार र सूचनाहरू{% else %}News and notices{% endif %}">
+  <div class="page-shell home-updates__grid">
+    <section class="home-updates__column" aria-labelledby="home-news-heading">
+      <header class="home-updates__heading">
+        <div>
+          <p class="section-kicker section-kicker--green">{% localized sections.news "eyebrow" "Latest" %}</p>
+          <h2 id="home-news-heading">{% localized sections.news "heading" "News" %}</h2>
+        </div>
+        <a class="home-updates__all" href="{% site_url 'news-list' %}">{% if site_language == 'ne' %}सबै हेर्नुहोस्{% else %}View all{% endif %}<span aria-hidden="true">→</span></a>
+      </header>
+      <div class="update-card-grid">
+        {% for item in news %}
+          {% localized item "title" "Samriddhi update" as item_title %}
+          {% localized item "summary" "" as item_summary %}
+          {% localized item "body" "" as item_body %}
+          {% localized item "image_alt" item_title as item_image_alt %}
+          <article class="update-card update-card--news">
+            <a class="update-card__media" href="{% site_url 'news-detail' item.slug %}" aria-label="{% if site_language == 'ne' %}समाचार पढ्नुहोस्:{% else %}Read news:{% endif %} {{ item_title }}">
+              {% if item.featured_image %}
+                <img src="{{ item.featured_image.url }}" alt="{{ item_image_alt }}" loading="lazy">
+              {% else %}
+                <span class="update-card__fallback"><img src="{% static 'images/brand/samriddhi-seal.png' %}" alt=""></span>
+              {% endif %}
+              <time class="update-card__date" datetime="{{ item.published_at|date:'Y-m-d' }}"><strong>{{ item.published_at|date:"d" }}</strong><span>{{ item.published_at|date:"M Y" }}</span></time>
+            </a>
+            <div class="update-card__body">
+              <h3><a href="{% site_url 'news-detail' item.slug %}">{{ item_title }}</a></h3>
+              {% if item_summary %}
+                <p>{{ item_summary|truncatewords:22 }}</p>
+              {% elif item_body %}
+                <p>{{ item_body|truncatewords:22 }}</p>
+              {% else %}
+                <p>{% if site_language == 'ne' %}पूरा विवरण पढ्न तलको विकल्प चयन गर्नुहोस्।{% else %}Select below to read the full official update.{% endif %}</p>
+              {% endif %}
+              <a class="update-card__more" href="{% site_url 'news-detail' item.slug %}">{% if site_language == 'ne' %}थप पढ्नुहोस्{% else %}See more{% endif %}<span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        {% empty %}
+          <p class="empty-copy">{% if site_language == 'ne' %}समाचार प्रकाशित हुन बाँकी छ।{% else %}News will appear here once published.{% endif %}</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="home-updates__column" aria-labelledby="home-notices-heading">
+      <header class="home-updates__heading">
+        <div>
+          <p class="section-kicker section-kicker--red">{% localized sections.notices "eyebrow" "Important" %}</p>
+          <h2 id="home-notices-heading">{% localized sections.notices "heading" "Notices" %}</h2>
+        </div>
+        <a class="home-updates__all" href="{% site_url 'notice-list' %}">{% if site_language == 'ne' %}सबै हेर्नुहोस्{% else %}View all{% endif %}<span aria-hidden="true">→</span></a>
+      </header>
+      <div class="update-card-grid">
+        {% for item in notices %}
+          {% localized item "title" "Official notice" as item_title %}
+          {% localized item "summary" "" as item_summary %}
+          {% localized item "body" "" as item_body %}
+          {% localized item "image_alt" item_title as item_image_alt %}
+          <article class="update-card update-card--notice">
+            <a class="update-card__media" href="{% site_url 'notice-detail' item.pk %}" aria-label="{% if site_language == 'ne' %}सूचना पढ्नुहोस्:{% else %}Read notice:{% endif %} {{ item_title }}">
+              {% if item.featured_image %}
+                <img src="{{ item.featured_image.url }}" alt="{{ item_image_alt }}" loading="lazy">
+              {% else %}
+                <span class="update-card__fallback"><img src="{% static 'images/brand/samriddhi-seal.png' %}" alt=""></span>
+              {% endif %}
+              <time class="update-card__date" datetime="{{ item.published_at|date:'Y-m-d' }}"><strong>{{ item.published_at|date:"d" }}</strong><span>{{ item.published_at|date:"M Y" }}</span></time>
+            </a>
+            <div class="update-card__body">
+              <h3><a href="{% site_url 'notice-detail' item.pk %}">{{ item_title }}</a></h3>
+              {% if item_summary %}
+                <p>{{ item_summary|truncatewords:22 }}</p>
+              {% elif item_body %}
+                <p>{{ item_body|truncatewords:22 }}</p>
+              {% else %}
+                <p>{% if site_language == 'ne' %}पूरा विवरण पढ्न तलको विकल्प चयन गर्नुहोस्।{% else %}Select below to read the full official notice.{% endif %}</p>
+              {% endif %}
+              <a class="update-card__more" href="{% site_url 'notice-detail' item.pk %}">{% if site_language == 'ne' %}थप पढ्नुहोस्{% else %}See more{% endif %}<span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        {% empty %}
+          <p class="empty-copy">{% if site_language == 'ne' %}सूचना प्रकाशित हुन बाँकी छ।{% else %}Official notices will appear here once published.{% endif %}</p>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="callback-section">
+  <div class="page-shell callback-section__grid">
+    <div><p class="section-kicker">{% localized sections.callback "eyebrow" "Request a call back" %}</p><h2>{% localized sections.callback "heading" "We shall get in touch soon" %}</h2><p>{% localized sections.callback "body" "Send a general call-back request and the cooperative can respond through the contact details you provide." %}</p></div>
+    <form class="callback-form" action="{% site_url 'callback-request' %}" method="post" novalidate>
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <div><label for="{{ callback_form.name.id_for_label }}">{% if site_language == 'ne' %}नाम{% else %}Name{% endif %}</label>{{ callback_form.name }}</div>
+      <div><label for="{{ callback_form.phone.id_for_label }}">{% if site_language == 'ne' %}नम्बर{% else %}Number{% endif %}</label>{{ callback_form.phone }}</div>
+      <div><label for="{{ callback_form.purpose.id_for_label }}">{% if site_language == 'ne' %}प्रयोजन{% else %}Purpose{% endif %}</label>{{ callback_form.purpose }}</div>
+      <button class="button button--red" type="submit">{% if site_language == 'ne' %}अनुरोध पठाउनुहोस्{% else %}Request{% endif %}</button>
+    </form>
+  </div>
+</section>
+
+<section class="home-gallery" aria-labelledby="home-gallery-heading">
+  <div class="page-shell home-gallery__inner">
+    <header class="home-gallery__heading">
+      <div>
+        <p class="section-kicker section-kicker--green">{% if site_language == 'ne' %}हाम्रा झलकहरू{% else %}Our moments{% endif %}</p>
+        <h2 id="home-gallery-heading">{% if site_language == 'ne' %}तस्बिर संग्रह{% else %}Photo gallery{% endif %}</h2>
+        <p>{% if site_language == 'ne' %}समृद्धि सहकारीका कार्यक्रम, सेवा र समुदायसँगका क्षणहरू।{% else %}Approved moments from our programmes, services, and community work.{% endif %}</p>
+      </div>
+      <a class="home-gallery__all" href="{% site_url 'gallery-list' %}">{% if site_language == 'ne' %}सबै तस्बिर हेर्नुहोस्{% else %}View all photos{% endif %}<span aria-hidden="true">→</span></a>
+    </header>
+    <div class="home-gallery__grid">
+      {% for gallery in featured_galleries %}
+        {% localized gallery "body" "" as gallery_body %}
+        <a class="home-gallery__card" href="{% site_url 'gallery-detail' gallery.slug %}">
+          <span class="home-gallery__media">
+            {% if gallery.thumbnail %}
+              <img src="{{ gallery.thumbnail.url }}" alt="{% localized gallery 'thumbnail_alt' gallery.title %}" loading="lazy">
+            {% elif gallery.public_photos %}
+              {% with gallery.public_photos.0 as cover_photo %}<img src="{{ cover_photo.image.url }}" alt="{% localized cover_photo 'image_alt' gallery.title %}" loading="lazy">{% endwith %}
+            {% else %}
+              <img src="{% static 'images/brand/samriddhi-seal.png' %}" alt="" loading="lazy">
+            {% endif %}
+            <small>{{ gallery.public_photos|length }} {% if site_language == 'ne' %}तस्बिर{% else %}photos{% endif %}</small>
+          </span>
+          <span class="home-gallery__body"><strong>{% localized gallery "title" %}</strong>{% if gallery_body %}<span>{{ gallery_body|truncatewords:16 }}</span>{% endif %}<b>{% if site_language == 'ne' %}हेर्नुहोस्{% else %}View album{% endif %} →</b></span>
+        </a>
+      {% empty %}
+        <div class="home-gallery__empty"><img src="{% static 'images/brand/samriddhi-seal.png' %}" alt=""><p>{% if site_language == 'ne' %}व्यवस्थापनबाट प्रकाशित तस्बिरहरू यहाँ देखिनेछन्।{% else %}Photos published by staff will appear here.{% endif %}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="mobile-banking-promo" aria-labelledby="mobile-banking-heading">
+  <div class="page-shell mobile-banking-promo__inner">
+    <aside class="mobile-banking-promo__menu" aria-label="{% if site_language == 'ne' %}डिजिटल सेवाहरू{% else %}Digital services{% endif %}">
+      <strong><span aria-hidden="true">▣</span>{% if site_language == 'ne' %}डिजिटल बैंकिङ{% else %}Digital Banking{% endif %}</strong>
+      <a class="is-active" href="#android-app"><i aria-hidden="true">⇩</i>{% if site_language == 'ne' %}एन्ड्रोइड एप{% else %}Android App{% endif %}</a>
+      <a href="#ios-app"><i aria-hidden="true">⌁</i>{% if site_language == 'ne' %}आईओएस एप{% else %}iOS App{% endif %}</a>
+      <a href="#desktop-app"><i aria-hidden="true">▣</i>{% if site_language == 'ne' %}डेस्कटप एप{% else %}Desktop App{% endif %}</a>
+    </aside>
+    <div class="mobile-banking-promo__content">
+      <header>
+        <p class="section-kicker">{% if site_language == 'ne' %}डिजिटल सेवा{% else %}Digital service{% endif %}</p>
+        <h2 id="mobile-banking-heading">{% if site_language == 'ne' %}समृद्धि डिजिटल बैंकिङ{% else %}Samriddhi Digital Banking{% endif %}</h2>
+        <p>{% if site_language == 'ne' %}मोबाइल एप वा डेस्कटप एपमार्फत आफ्नो सहकारी सेवासँग जोडिनुहोस्।{% else %}Stay connected to your cooperative services through the Mobile App or Desktop App.{% endif %}</p>
+      </header>
+      <div class="mobile-banking-promo__options">
+        <article id="android-app"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 5h3M11.25 18.5h1.5"/></svg></span><strong>{% if site_language == 'ne' %}एन्ड्रोइड एप{% else %}Android App{% endif %}</strong><p>{% if site_language == 'ne' %}एन्ड्रोइडका लागि समृद्धि मोबाइल एप डाउनलोड गर्नुहोस्।{% else %}Download the Samriddhi mobile app for Android devices.{% endif %}</p><a href="{{ site_profile.play_store_url|default:'https://play.google.com/store/apps/details?id=com.infodev.mSamridhiApp&pcampaignid=web_share' }}" target="_blank" rel="noopener">{% if site_language == 'ne' %}गुगल प्लेबाट डाउनलोड गर्नुहोस्{% else %}Download from Google Play{% endif %}</a></article>
+        <article id="ios-app" class="mobile-banking-promo__ios-card"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 5h3M11.25 18.5h1.5"/></svg></span><strong>{% if site_language == 'ne' %}आईओएस एप{% else %}iOS App{% endif %}</strong><p>{% if site_language == 'ne' %}आईफोनका लागि एपको उपलब्धताबारे हाम्रो कार्यालयमा सम्पर्क गर्नुहोस्।{% else %}Contact our office about iPhone app availability and access.{% endif %}</p><a href="{% site_url 'contact' %}">{% if site_language == 'ne' %}आईओएस एपबारे सोध्नुहोस्{% else %}Ask about iOS App{% endif %}</a></article>
+        <article id="desktop-app" class="mobile-banking-promo__desktop-card"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2.5 18.5h19M9.5 18.5l.8-2h3.4l.8 2"/></svg></span><div><strong>{% if site_language == 'ne' %}डेस्कटप एप{% else %}Desktop App{% endif %}</strong><p>{% if site_language == 'ne' %}डेस्कटप एपको उपलब्धता र पहुँचका लागि यहाँ क्लिक गर्नुहोस्।{% else %}Use the Samriddhi Desktop App link for availability and access.{% endif %}</p></div><a href="{% if site_profile.desktop_app_url %}{{ site_profile.desktop_app_url }}{% else %}{% site_url 'contact' %}{% endif %}"{% if site_profile.desktop_app_url %} target="_blank" rel="noopener"{% endif %}>{% if site_language == 'ne' %}डेस्कटप एप खोल्नुहोस्{% else %}Open Desktop App{% endif %}</a></article>
+      </div>
+      <p class="mobile-banking-promo__note">{% if site_language == 'ne' %}सहयोग वा दर्ताका लागि समृद्धि सहकारी कार्यालयमा सम्पर्क गर्नुहोस्।{% else %}Please contact Samriddhi Sahakari for support or registration assistance.{% endif %}</p>
+    </div>
+  </div>
+</section>
+
+{% if home_popup %}
+  {% localized home_popup "title" "Notice" as home_popup_title %}
+  <dialog class="home-popup" data-home-popup aria-labelledby="home-popup-title">
+    <div class="home-popup__layout">
+      <form method="dialog" class="home-popup__close-form">
+        <button class="home-popup__close" type="submit" data-home-popup-close aria-label="{% if site_language == 'ne' %}सन्देश बन्द गर्नुहोस्{% else %}Close message{% endif %}">
+          <span aria-hidden="true">×</span>
+        </button>
+      </form>
+      <header class="home-popup__heading"><h2 id="home-popup-title">{{ home_popup_title }}</h2></header>
+      <div class="home-popup__notice">
+        <div class="home-popup__media">
+          <img src="{{ home_popup.image.url }}" alt="{% localized home_popup 'image_alt' home_popup.title %}">
+        </div>
+      </div>
+    </div>
+  </dialog>
+{% endif %}
+{% endblock %}

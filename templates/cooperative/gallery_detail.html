@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+<section class="inner-hero gallery-detail-hero">
+  <div class="page-shell narrow-content">
+    <p class="section-kicker">{% if site_language == 'ne' %}तस्बिर संग्रह{% else %}Photo gallery{% endif %}</p>
+    <h1>{% localized gallery "title" %}</h1>
+    {% localized gallery "body" "" as gallery_body %}
+    {% if gallery_body %}<p>{{ gallery_body|linebreaksbr }}</p>{% endif %}
+  </div>
+</section>
+<section class="gallery-detail">
+  <div class="page-shell">
+    <p class="gallery-detail__back"><a class="text-link" href="{% site_url 'gallery-list' %}">← {% if site_language == 'ne' %}सबै तस्बिर संग्रह{% else %}All galleries{% endif %}</a></p>
+    <div class="gallery-photo-grid">
+      {% for photo in photos %}
+        {% localized photo "caption" "" as caption %}
+        <figure class="gallery-photo-card">
+          <a href="{{ photo.image.url }}" target="_blank" rel="noopener" aria-label="{% if site_language == 'ne' %}पूरा आकारमा तस्बिर खोल्नुहोस्{% else %}Open photo at full size{% endif %}">
+            <img src="{{ photo.image.url }}" alt="{% localized photo 'image_alt' gallery.title %}" loading="lazy">
+          </a>
+          {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+        </figure>
+      {% empty %}
+        <div class="empty-state">
+          <h2>{% if site_language == 'ne' %}तस्बिरहरू चाँडै आउनेछन्{% else %}Photos coming soon{% endif %}</h2>
+          <p>{% if site_language == 'ne' %}यो संग्रहका तस्बिरहरू प्रकाशित भएपछि यहाँ देखिनेछन्।{% else %}Photos for this gallery will appear here once they are published.{% endif %}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

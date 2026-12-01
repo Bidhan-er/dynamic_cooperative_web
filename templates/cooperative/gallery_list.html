@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load site_extras %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+<section class="inner-hero">
+  <div class="page-shell">
+    <p class="section-kicker">{% if site_language == 'ne' %}हाम्रा स्मृतिहरू{% else %}Our moments{% endif %}</p>
+    <h1>{% if site_language == 'ne' %}तस्बिर संग्रह{% else %}Photo gallery{% endif %}</h1>
+    <p>{% if site_language == 'ne' %}समृद्धि सहकारीका कार्यक्रम, सेवा र सामुदायिक गतिविधिका स्वीकृत तस्बिरहरू हेर्नुहोस्।{% else %}Browse approved photos from Samriddhi Sahakari events, services, and community activities.{% endif %}</p>
+  </div>
+</section>
+<section class="gallery-directory">
+  <div class="page-shell">
+    <div class="gallery-album-grid">
+      {% for gallery in galleries %}
+        {% localized gallery "body" "" as gallery_body %}
+        <article class="gallery-album-card">
+          <a class="gallery-album-card__link" href="{% site_url 'gallery-detail' gallery.slug %}">
+            <div class="gallery-album-card__media">
+              {% if gallery.thumbnail %}
+                <img src="{{ gallery.thumbnail.url }}" alt="{% localized gallery 'thumbnail_alt' gallery.title %}" loading="lazy">
+              {% elif gallery.public_photos %}
+                {% with gallery.public_photos.0 as cover_photo %}
+                  <img src="{{ cover_photo.image.url }}" alt="{% localized cover_photo 'image_alt' gallery.title %}" loading="lazy">
+                {% endwith %}
+              {% else %}
+                <div class="gallery-album-card__placeholder" aria-hidden="true"></div>
+              {% endif %}
+              <span class="gallery-album-card__count">{{ gallery.public_photos|length }} {% if site_language == 'ne' %}तस्बिर{% else %}photos{% endif %}</span>
+            </div>
+            <div class="gallery-album-card__body">
+              <h2>{% localized gallery "title" %}</h2>
+              {% if gallery_body %}<p>{{ gallery_body|truncatechars:170 }}</p>{% endif %}
+              <span class="gallery-album-card__more">{% if site_language == 'ne' %}तस्बिरहरू हेर्नुहोस्{% else %}View photos{% endif %} →</span>
+            </div>
+          </a>
+        </article>
+      {% empty %}
+        <div class="empty-state">
+          <h2>{% if site_language == 'ne' %}तस्बिर संग्रह चाँडै आउनेछ{% else %}Photo gallery coming soon{% endif %}</h2>
+          <p>{% if site_language == 'ne' %}अधिकृत तस्बिरहरू प्रकाशित भएपछि यहाँ देखिनेछन्।{% else %}Approved photos will appear here once they are published by the cooperative.{% endif %}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
